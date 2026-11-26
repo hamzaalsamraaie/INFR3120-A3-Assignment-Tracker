@@ -1,8 +1,104 @@
+/* Original Coursework Tracker design using Bootstrap layout. */
+
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fb;
+  color: #17233b;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-a {
-  color: #00B7FF;
+main {
+  flex: 1;
+}
+
+.tracker-nav {
+  background: #14243e;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.tracker-nav .nav-link:hover {
+  color: #9cd4ff !important;
+}
+
+.hero-section {
+  background: linear-gradient(120deg, #14243e, #27568a);
+  color: white;
+}
+
+.hero-eyebrow,
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero-eyebrow {
+  color: #a6d6ff;
+}
+
+.section-eyebrow {
+  color: #326fa9;
+}
+
+.hero-card {
+  padding: 30px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.preview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.preview-dot {
+  background: #8ee0ba;
+  height: 11px;
+  width: 11px;
+  border-radius: 50%;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  min-height: 210px;
+  box-shadow: 0 6px 22px rgba(15, 35, 65, 0.06);
+}
+
+.feature-card p {
+  color: #667085;
+  margin-bottom: 0;
+}
+
+.feature-symbol {
+  font-size: 13px;
+  font-weight: bold;
+  color: #326fa9;
+  margin-bottom: 22px;
+}
+
+.tracker-footer {
+  background: #e9eef5;
+  color: #56647a;
+  font-size: 14px;
+}
+
+@media (max-width: 576px) {
+  .hero-section .btn {
+    margin: 5px 5px 5px 0 !important;
+  }
+
+  .hero-card {
+    padding: 20px;
+  }
 }

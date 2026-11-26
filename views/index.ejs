@@ -1,11 +1,98 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<%- include('partials/header', { title: title }) %>
+<%- include('partials/main_nav') %>
+
+<main>
+  <!-- Splash-page introduction. -->
+  <section class="hero-section">
+    <div class="container py-5">
+      <div class="row align-items-center g-5 py-4">
+        <div class="col-lg-7">
+          <p class="hero-eyebrow">STUDENT PRODUCTIVITY</p>
+
+          <h1 class="display-4 fw-bold mb-4">
+            Stay organized. Stay ahead.
+          </h1>
+
+          <p class="lead mb-4">
+            Track your coursework, manage deadlines,
+            and keep your assignments in one place.
+          </p>
+
+          <a href="/assignments" class="btn btn-light btn-lg px-4">
+            View Assignments
+          </a>
+
+          <a href="#features" class="btn btn-outline-light btn-lg ms-2">
+            Learn More
+          </a>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-card">
+            <p class="text-uppercase small fw-bold mb-3">
+              Your academic workspace
+            </p>
+
+            <div class="preview-item">
+              <span>Organize by course</span>
+              <span class="preview-dot"></span>
+            </div>
+
+            <div class="preview-item">
+              <span>Keep track of deadlines</span>
+              <span class="preview-dot"></span>
+            </div>
+
+            <div class="preview-item">
+              <span>Update progress</span>
+              <span class="preview-dot"></span>
+            </div>
+
+            <p class="small mt-4 mb-0">
+              Assignment management made simple.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explanation of the planned application features. -->
+  <section id="features" class="container py-5">
+    <div class="text-center mb-5">
+      <p class="section-eyebrow">WHAT YOU CAN DO</p>
+      <h2 class="fw-bold">One place for your coursework</h2>
+      <p class="text-muted">
+        Manage your academic responsibilities with a simple workflow.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-symbol">01</div>
+          <h3 class="h5">Create assignments</h3>
+          <p>Add assignments, course information, and deadlines.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-symbol">02</div>
+          <h3 class="h5">Monitor progress</h3>
+          <p>View your assignments and update their status.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-symbol">03</div>
+          <h3 class="h5">Stay in control</h3>
+          <p>Edit or delete records when your plans change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
