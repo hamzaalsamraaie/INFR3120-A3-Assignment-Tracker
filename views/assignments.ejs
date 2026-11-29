@@ -6,18 +6,66 @@
     <p class="section-eyebrow">ACADEMIC WORKSPACE</p>
     <h1 class="fw-bold">My Assignments</h1>
     <p class="text-muted">
-      This page will display assignments stored in MongoDB.
+      View your coursework and keep track of upcoming deadlines.
     </p>
   </div>
 
-  <!-- Temporary placeholder until the MongoDB Read route is added. -->
   <div class="card border-0 shadow-sm">
-    <div class="card-body p-5 text-center">
-      <h2 class="h4">Your assignment workspace</h2>
-      <p class="text-muted mb-0">
-        Database connection and CRUD functionality will be
-        implemented in the next development phases.
-      </p>
+    <div class="card-body p-4">
+
+      <!-- Display a helpful message when the collection is empty. -->
+      <% if (assignments.length === 0) { %>
+
+        <div class="text-center py-5">
+          <h2 class="h4">No assignments yet</h2>
+          <p class="text-muted mb-0">
+            Your assignments will appear here once they are added.
+          </p>
+        </div>
+
+      <% } else { %>
+
+        <!-- READ: Display all MongoDB documents in a Bootstrap table. -->
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Course</th>
+                <th>Assignment</th>
+                <th>Due Date</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <% assignments.forEach(function(assignment) { %>
+                <tr>
+                  <td><%= assignment.course %></td>
+                  <td class="fw-semibold">
+                    <%= assignment.title %>
+                  </td>
+                  <td>
+                    <%= assignment.dueDate.toLocaleDateString(
+                      'en-CA', { timeZone: 'UTC' }
+                    ) %>
+                  </td>
+                  <td><%= assignment.priority %></td>
+                  <td><%= assignment.status %></td>
+                  <td><%= assignment.notes || '—' %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-muted small mb-0">
+          Showing <%= assignments.length %> assignment(s).
+        </p>
+
+      <% } %>
+
     </div>
   </div>
 </main>

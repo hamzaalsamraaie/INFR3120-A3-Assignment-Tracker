@@ -9,6 +9,15 @@ var usersRouter = require('./routes/users');
 
 var app = express();
 
+// Load private database configuration and connect to MongoDB Atlas.
+require('dotenv').config();
+const connectDB = require('./config/db');
+
+connectDB().catch((error) => {
+  console.error('Database connection error:', error.message);
+});
+
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
