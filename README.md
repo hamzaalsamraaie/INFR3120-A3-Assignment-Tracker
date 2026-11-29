@@ -46,4 +46,4 @@ See `project-plan/Coursework_Tracker_Project_Plan.docx`.
 - Mongoose: https://mongoosejs.com/
 
 ## AI-Assisted Development
-OpenAI ChatGPT provided substantial assistance with planning, drafting and revising Express routes, Mongoose configuration, EJS views, CSS, and testing/development commands. The project uses concepts taught in INFR3120U, with a custom implementation.
+OpenAI ChatGPT provided substantial assistance with planning, drafting and revising Express routes, Mongoose configuration, EJS views, CSS, and testing/development commands.
