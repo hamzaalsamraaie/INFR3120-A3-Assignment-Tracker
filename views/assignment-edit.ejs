@@ -1,0 +1,91 @@
+<%- include('partials/header', { title: title }) %>
+<%- include('partials/main_nav') %>
+
+<main class="container py-5">
+  <div class="mb-4">
+    <p class="section-eyebrow">ACADEMIC WORKSPACE</p>
+    <h1 class="fw-bold">Edit Assignment</h1>
+    <p class="text-muted">
+      Update the information for your selected assignment.
+    </p>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+
+      <% if (errorMessage) { %>
+        <div class="alert alert-danger"><%= errorMessage %></div>
+      <% } %>
+
+      <!-- POST updates the MongoDB document identified by its ID. -->
+      <form action="/assignments/<%= assignment._id %>/edit"
+            method="POST">
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="course" class="form-label">Course *</label>
+            <input id="course" name="course" type="text"
+                   class="form-control" required maxlength="100"
+                   value="<%= assignment.course %>">
+          </div>
+
+          <div class="col-md-6">
+            <label for="title" class="form-label">Assignment Title *</label>
+            <input id="title" name="title" type="text"
+                   class="form-control" required maxlength="150"
+                   value="<%= assignment.title %>">
+          </div>
+
+          <div class="col-md-4">
+            <label for="dueDate" class="form-label">Due Date *</label>
+            <input id="dueDate" name="dueDate" type="date"
+                   class="form-control" required
+                   value="<%= assignment.dueDate.toISOString().slice(0,10) %>">
+          </div>
+
+          <div class="col-md-4">
+            <label for="priority" class="form-label">Priority</label>
+            <select id="priority" name="priority" class="form-select">
+              <% ['Low', 'Medium', 'High'].forEach(function(option) { %>
+                <option value="<%= option %>"
+                  <%= assignment.priority === option ? 'selected' : '' %>>
+                  <%= option %>
+                </option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select">
+              <% ['Not Started', 'In Progress', 'Completed'].forEach(function(option) { %>
+                <option value="<%= option %>"
+                  <%= assignment.status === option ? 'selected' : '' %>>
+                  <%= option %>
+                </option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label for="notes" class="form-label">Notes</label>
+            <textarea id="notes" name="notes" rows="4"
+                      maxlength="2000"
+                      class="form-control"><%= assignment.notes %></textarea>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-primary">
+            Save Changes
+          </button>
+          <a href="/assignments" class="btn btn-outline-secondary">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

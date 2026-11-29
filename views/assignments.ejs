@@ -2,7 +2,7 @@
 <%- include('partials/main_nav') %>
 
 <main class="container py-5 flex-grow-1">
-  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div class="mb-4">
     <p class="section-eyebrow">ACADEMIC WORKSPACE</p>
     <h1 class="fw-bold">My Assignments</h1>
     <p class="text-muted">
@@ -37,6 +37,7 @@
                 <th>Priority</th>
                 <th>Status</th>
                 <th>Notes</th>
+                <th>Actions</th>
               </tr>
             </thead>
 
@@ -55,6 +56,12 @@
                   <td><%= assignment.priority %></td>
                   <td><%= assignment.status %></td>
                   <td><%= assignment.notes || '—' %></td>
+                  <td>
+                    <a class="btn btn-sm btn-outline-primary"
+                       href="/assignments/<%= assignment._id %>/edit">
+                      Edit
+                    </a>
+                  </td>
                 </tr>
               <% }); %>
             </tbody>

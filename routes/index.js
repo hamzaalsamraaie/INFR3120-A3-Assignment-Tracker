@@ -58,4 +58,61 @@ router.post('/assignments/new', async function(req, res, next) {
   }
 });
 
+
+// UPDATE: GET displays the selected assignment's existing details.
+router.get('/assignments/:id/edit', async function(req, res, next) {
+  try {
+    if (!Assignment.db.base.isValidObjectId(req.params.id)) {
+      return res.status(404).send('Assignment not found.');
+    }
+
+    const assignment = await Assignment.findById(req.params.id);
+
+    if (!assignment) {
+      return res.status(404).send('Assignment not found.');
+    }
+
+    res.render('assignment-edit', {
+      title: 'Edit Assignment',
+      assignment: assignment,
+      errorMessage: ''
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// UPDATE: POST saves the edited fields to MongoDB.
+router.post('/assignments/:id/edit', async function(req, res, next) {
+  try {
+    if (!Assignment.db.base.isValidObjectId(req.params.id)) {
+      return res.status(404).send('Assignment not found.');
+    }
+
+    const assignment = await Assignment.findById(req.params.id);
+
+    if (!assignment) {
+      return res.status(404).send('Assignment not found.');
+    }
+
+    assignment.course = req.body.course;
+    assignment.title = req.body.title;
+    assignment.dueDate = req.body.dueDate;
+    assignment.priority = req.body.priority;
+    assignment.status = req.body.status;
+    assignment.notes = req.body.notes;
+
+    await assignment.save();
+    res.redirect('/assignments');
+  } catch (error) {
+    if (error.name === 'ValidationError' ||
+        error.name === 'CastError') {
+      return res.status(400).send(
+        'Invalid assignment details. Please return and correct the form.'
+      );
+    }
+    next(error);
+  }
+});
+
 module.exports = router;
