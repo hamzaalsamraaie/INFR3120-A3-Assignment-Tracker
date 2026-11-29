@@ -115,4 +115,27 @@ router.post('/assignments/:id/edit', async function(req, res, next) {
   }
 });
 
+
+// DELETE: Remove the MongoDB document matching the selected ID.
+// The user confirms the action before this POST request is sent.
+router.post('/assignments/:id/delete', async function(req, res, next) {
+  try {
+    if (!Assignment.db.base.isValidObjectId(req.params.id)) {
+      return res.status(404).send('Assignment not found.');
+    }
+
+    const deletedAssignment = await Assignment.findByIdAndDelete(
+      req.params.id
+    );
+
+    if (!deletedAssignment) {
+      return res.status(404).send('Assignment not found.');
+    }
+
+    res.redirect('/assignments');
+  } catch (error) {
+    next(error);
+  }
+});
+
 module.exports = router;
