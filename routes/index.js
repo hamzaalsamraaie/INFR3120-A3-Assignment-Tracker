@@ -21,4 +21,41 @@ router.get('/assignments', async function(req, res, next) {
   }
 });
 
+
+// CREATE: GET displays the form; POST saves its data to MongoDB.
+router.get('/assignments/new', function(req, res) {
+  res.render('assignment-new', {
+    title: 'Add Assignment',
+    errorMessage: '',
+    values: {}
+  });
+});
+
+router.post('/assignments/new', async function(req, res, next) {
+  const values = {
+    course: req.body.course,
+    title: req.body.title,
+    dueDate: req.body.dueDate,
+    priority: req.body.priority,
+    status: req.body.status,
+    notes: req.body.notes
+  };
+
+  try {
+    const assignment = new Assignment(values);
+    await assignment.save();
+    res.redirect('/assignments');
+  } catch (error) {
+    if (error.name === 'ValidationError' ||
+        error.name === 'CastError') {
+      return res.status(400).render('assignment-new', {
+        title: 'Add Assignment',
+        errorMessage: 'Please check your assignment details.',
+        values: values
+      });
+    }
+    next(error);
+  }
+});
+
 module.exports = router;

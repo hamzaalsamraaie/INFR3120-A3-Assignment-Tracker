@@ -1,0 +1,90 @@
+<%- include('partials/header', { title: title }) %>
+<%- include('partials/main_nav') %>
+
+<main class="container py-5">
+  <div class="mb-4">
+    <p class="section-eyebrow">ACADEMIC WORKSPACE</p>
+    <h1 class="fw-bold">Add Assignment</h1>
+    <p class="text-muted">Enter your coursework details below.</p>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <% if (errorMessage) { %>
+        <div class="alert alert-danger" role="alert">
+          <%= errorMessage %>
+        </div>
+      <% } %>
+
+      <!-- POST sends form fields to the Express Create route. -->
+      <form action="/assignments/new" method="POST">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="course" class="form-label">Course *</label>
+            <input id="course" name="course" type="text"
+                   class="form-control" maxlength="100" required
+                   value="<%= values.course || '' %>"
+                   placeholder="e.g. INFR3120U">
+          </div>
+
+          <div class="col-md-6">
+            <label for="title" class="form-label">Assignment Title *</label>
+            <input id="title" name="title" type="text"
+                   class="form-control" maxlength="150" required
+                   value="<%= values.title || '' %>"
+                   placeholder="e.g. Assignment 3">
+          </div>
+
+          <div class="col-md-4">
+            <label for="dueDate" class="form-label">Due Date *</label>
+            <input id="dueDate" name="dueDate" type="date"
+                   class="form-control" required
+                   value="<%= values.dueDate || '' %>">
+          </div>
+
+          <div class="col-md-4">
+            <label for="priority" class="form-label">Priority</label>
+            <select id="priority" name="priority" class="form-select">
+              <% ['Low', 'Medium', 'High'].forEach(function(option) { %>
+                <option value="<%= option %>"
+                  <%= (values.priority || 'Medium') === option ? 'selected' : '' %>>
+                  <%= option %>
+                </option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select">
+              <% ['Not Started', 'In Progress', 'Completed'].forEach(function(option) { %>
+                <option value="<%= option %>"
+                  <%= (values.status || 'Not Started') === option ? 'selected' : '' %>>
+                  <%= option %>
+                </option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label for="notes" class="form-label">Notes</label>
+            <textarea id="notes" name="notes" rows="4"
+                      class="form-control" maxlength="2000"
+                      placeholder="Optional details"><%= values.notes || '' %></textarea>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-primary">
+            Save Assignment
+          </button>
+          <a href="/assignments" class="btn btn-outline-secondary">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
