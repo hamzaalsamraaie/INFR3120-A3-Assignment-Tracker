@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Assignment = require('../models/Assignment');
+const requireAuth = require("../middleware/requireAuth");
 
 // Display the splash homepage.
 router.get('/', function(req, res) {
@@ -23,7 +24,7 @@ router.get('/assignments', async function(req, res, next) {
 
 
 // CREATE: GET displays the form; POST saves its data to MongoDB.
-router.get('/assignments/new', function(req, res) {
+router.get('/assignments/new', requireAuth, function(req, res) {
   res.render('assignment-new', {
     title: 'Add Assignment',
     errorMessage: '',
@@ -31,7 +32,7 @@ router.get('/assignments/new', function(req, res) {
   });
 });
 
-router.post('/assignments/new', async function(req, res, next) {
+router.post('/assignments/new', requireAuth, async function(req, res, next) {
   const values = {
     course: req.body.course,
     title: req.body.title,
@@ -60,7 +61,7 @@ router.post('/assignments/new', async function(req, res, next) {
 
 
 // UPDATE: GET displays the selected assignment's existing details.
-router.get('/assignments/:id/edit', async function(req, res, next) {
+router.get('/assignments/:id/edit', requireAuth, async function(req, res, next) {
   try {
     if (!Assignment.db.base.isValidObjectId(req.params.id)) {
       return res.status(404).send('Assignment not found.');
@@ -83,7 +84,7 @@ router.get('/assignments/:id/edit', async function(req, res, next) {
 });
 
 // UPDATE: POST saves the edited fields to MongoDB.
-router.post('/assignments/:id/edit', async function(req, res, next) {
+router.post('/assignments/:id/edit', requireAuth, async function(req, res, next) {
   try {
     if (!Assignment.db.base.isValidObjectId(req.params.id)) {
       return res.status(404).send('Assignment not found.');
@@ -118,7 +119,7 @@ router.post('/assignments/:id/edit', async function(req, res, next) {
 
 // DELETE: Remove the MongoDB document matching the selected ID.
 // The user confirms the action before this POST request is sent.
-router.post('/assignments/:id/delete', async function(req, res, next) {
+router.post('/assignments/:id/delete', requireAuth, async function(req, res, next) {
   try {
     if (!Assignment.db.base.isValidObjectId(req.params.id)) {
       return res.status(404).send('Assignment not found.');
