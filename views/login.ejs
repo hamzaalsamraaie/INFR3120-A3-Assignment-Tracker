@@ -1,0 +1,12 @@
+<%- include("partials/header") %>
+<%- include("partials/main_nav") %>
+<main class="container py-5" style="max-width: 600px;">
+  <h1>Sign in to Coursework Tracker</h1>
+  <p>Anyone can view assignments. Sign in to add, edit, or delete them.</p>
+  <div class="d-grid gap-3 mt-4">
+    <a class="btn btn-primary btn-lg" href="/auth/google">Continue with Google</a>
+    <a class="btn btn-dark btn-lg" href="/auth/github">Continue with GitHub</a>
+  </div>
+  <p class="mt-4"><a href="/assignments">Continue as a visitor</a></p>
+</main>
+<%- include("partials/footer") %>
