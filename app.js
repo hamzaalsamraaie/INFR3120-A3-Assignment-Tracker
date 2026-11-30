@@ -43,6 +43,8 @@ app.use((req, res, next) => {
   res.locals.currentUser = req.user || null;
   next();
 });
+app.use(require("./middleware/csrfProtection"));
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 const authRouter = require("./routes/auth");

@@ -20,6 +20,7 @@
       <!-- POST updates the MongoDB document identified by its ID. -->
       <form action="/assignments/<%= assignment._id %>/edit"
             method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
         <div class="row g-3">
           <div class="col-md-6">

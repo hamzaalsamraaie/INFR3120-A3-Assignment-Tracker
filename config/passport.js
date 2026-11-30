@@ -21,7 +21,8 @@ function configurePassport() {
   passport.use(new GoogleStrategy({
     clientID: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-    callbackURL: baseUrl + '/auth/google/callback'
+    callbackURL: baseUrl + '/auth/google/callback',
+    state: true
   }, (accessToken, refreshToken, profile, done) => {
     done(null, {
       provider: 'google',
@@ -33,7 +34,8 @@ function configurePassport() {
   passport.use(new GitHubStrategy({
     clientID: process.env.GITHUB_CLIENT_ID,
     clientSecret: process.env.GITHUB_CLIENT_SECRET,
-    callbackURL: baseUrl + '/auth/github/callback'
+    callbackURL: baseUrl + '/auth/github/callback',
+    state: true
   }, (accessToken, refreshToken, profile, done) => {
     done(null, {
       provider: 'github',

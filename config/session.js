@@ -1,5 +1,6 @@
 const session = require("express-session");
-const MongoStore = require("connect-mongo");
+const mongoModule = require("connect-mongo");
+const MongoStore = mongoModule.MongoStore || mongoModule.default || mongoModule;
 
 // Store login sessions in MongoDB Atlas.
 function configureSession(app) {
@@ -19,10 +20,15 @@ function configureSession(app) {
     secret: secret,
     resave: false,
     saveUninitialized: false,
-    store: MongoStore.create({
-      mongoUrl: mongoUrl,
-      collectionName: "sessions"
-    }),
+    store: typeof MongoStore.create === "function"
+      ? MongoStore.create({
+          mongoUrl: mongoUrl,
+          collectionName: "sessions"
+        })
+      : new MongoStore({
+          mongoUrl: mongoUrl,
+          collectionName: "sessions"
+        }),
     cookie: {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
