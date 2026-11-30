@@ -8,7 +8,11 @@
     <p class="text-muted">
       View your coursework and keep track of upcoming deadlines.
     </p>
-    <a href="/assignments/new" class="btn btn-primary">+ Add Assignment</a>
+    <% if (currentUser) { %>
+      <a href="/assignments/new" class="btn btn-primary">+ Add Assignment</a>
+    <% } else { %>
+      <a href="/login" class="btn btn-outline-primary">Sign in to manage assignments</a>
+    <% } %>
   </div>
 
   <div class="card border-0 shadow-sm">
@@ -37,7 +41,9 @@
                 <th>Priority</th>
                 <th>Status</th>
                 <th>Notes</th>
-                <th>Actions</th>
+                <% if (currentUser) { %>
+                  <th>Actions</th>
+                <% } %>
               </tr>
             </thead>
 
@@ -56,6 +62,7 @@
                   <td><%= assignment.priority %></td>
                   <td><%= assignment.status %></td>
                   <td><%= assignment.notes || '—' %></td>
+                  <% if (currentUser) { %>
                   <td>
                     <a class="btn btn-sm btn-outline-primary"
                        href="/assignments/<%= assignment._id %>/edit">
@@ -73,6 +80,7 @@
                       </button>
                     </form>
                   </td>
+                  <% } %>
                 </tr>
               <% }); %>
             </tbody>

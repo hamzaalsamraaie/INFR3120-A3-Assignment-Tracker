@@ -7,6 +7,16 @@
     <div class="d-flex gap-3 align-items-center">
       <a class="nav-link text-white" href="/">Home</a>
       <a class="nav-link text-white" href="/assignments">Assignments</a>
+      <% if (currentUser) { %>
+        <span class="text-white small">
+          <%= currentUser.displayName %> (<%= currentUser.provider %>)
+        </span>
+        <form action="/logout" method="POST" class="m-0">
+          <button type="submit" class="btn btn-sm btn-outline-light">Sign Out</button>
+        </form>
+      <% } else { %>
+        <a class="btn btn-sm btn-outline-light" href="/login">Sign In</a>
+      <% } %>
     </div>
   </div>
 </nav>
