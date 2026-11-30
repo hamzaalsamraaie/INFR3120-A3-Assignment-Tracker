@@ -26,8 +26,27 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// Configure persistent sessions before initializing Passport.
+const configureSession = require("./config/session");
+const configurePassport = require("./config/passport");
+const passport = require("passport");
+
+configureSession(app);
+configurePassport();
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Make authentication status available to EJS templates.
+app.use((req, res, next) => {
+  res.locals.currentUser = req.user || null;
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
+const authRouter = require("./routes/auth");
+app.use("/", authRouter);
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
